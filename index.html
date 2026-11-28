@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Roadmap Tracker — Beginner to Industry Grade</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="terminal" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">DevOps Roadmap Tracker</h1>
+          <p class="text-xs text-slate-500 truncate">Beginner to Industry Grade · 10-Step Path</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-medium text-slate-700">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+          <span id="header-streak">0 day streak</span>
+        </div>
+        <button id="btn-alarm-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition" title="Toggle 1:35 PM browser chime">
+          <i data-lucide="bell" class="w-4 h-4 text-slate-500"></i>
+          <span id="alarm-btn-label" class="hidden sm:inline">1:35 PM Off</span>
+        </button>
+        <button id="btn-backup" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+          <i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i>
+          <span id="sync-status-label" class="hidden sm:inline">Cloud Sync</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar & Nav -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 space-y-2.5">
+      <div class="flex items-center justify-between text-xs text-slate-600">
+        <span id="progress-label" class="font-medium">0 of 30 topics completed</span>
+        <span id="progress-pct" class="font-semibold text-indigo-600">0%</span>
+      </div>
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <nav class="grid grid-cols-5 gap-1 pt-1" aria-label="Primary">
+        <button type="button" data-tab="today" class="nav-tab tab-active flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Today</span>
+        </button>
+        <button type="button" data-tab="roadmap" class="nav-tab tab-inactive flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="map" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Roadmap</span>
+        </button>
+        <button type="button" data-tab="recap" class="nav-tab tab-inactive flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Daily Recap</span>
+        </button>
+        <button type="button" data-tab="test" class="nav-tab tab-inactive flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Test &amp; Share</span>
+        </button>
+        <button type="button" data-tab="ai" class="nav-tab tab-inactive flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">AI &amp; Feed</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+    <!-- TODAY TAB -->
+    <section id="view-today" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Column: Where I Am + Up Next -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                Where You Are Now
+              </span>
+              <div class="flex items-center gap-2">
+                <span id="current-level-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">Beginner</span>
+                <span id="current-step-badge" class="text-xs font-medium text-slate-500">Step 1 of 10</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <p id="current-step-title" class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Step 1: Linux Fundamentals</p>
+              <h2 id="current-topic-title" class="text-xl font-bold text-slate-900">CLI, Filesystem &amp; Permissions</h2>
+              <p id="current-topic-tools" class="text-sm text-slate-600"></p>
+            </div>
+
+            <div id="current-step-subtopics" class="pt-2 border-t border-slate-100 space-y-2"></div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-2.5">
+              <button id="btn-complete-current" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Mark Complete &amp; Next</span>
+              </button>
+              <button id="btn-jump-roadmap" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition">
+                <i data-lucide="list-checks" class="w-4 h-4"></i>
+                <span>Change Topic</span>
+              </button>
+              <button id="btn-today-take-test" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-semibold transition">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                <span>Take Step Test</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Up Next Card -->
+          <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                Up Next
+              </span>
+              <span id="next-step-badge" class="text-xs text-slate-400">Step 1</span>
+            </div>
+            <h3 id="next-topic-title" class="text-base font-semibold text-white"></h3>
+            <p id="next-topic-desc" class="text-xs text-slate-300"></p>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Daily Recap -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Today's Recap</h3>
+                <p id="today-date-label" class="text-xs text-slate-500"></p>
+              </div>
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                <span id="today-streak-badge">0d</span>
+              </div>
+            </div>
+
+            <form id="recap-form" class="space-y-3.5">
+              <div>
+                <label for="recap-topic-select" class="block text-xs font-medium text-slate-700 mb-1">Topic Covered</label>
+                <select id="recap-topic-select" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+              </div>
+
+              <div>
+                <label for="recap-summary" class="block text-xs font-medium text-slate-700 mb-1">What did you learn or practice today?</label>
+                <textarea id="recap-summary" rows="4" required placeholder="e.g., Built a multi-stage Dockerfile and tested container networking..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+
+              <div>
+                <span class="block text-xs font-medium text-slate-700 mb-1.5">Confidence Level</span>
+                <div id="confidence-picker" class="grid grid-cols-5 gap-1.5">
+                  <button type="button" data-conf="1" class="conf-btn py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">1</button>
+                  <button type="button" data-conf="2" class="conf-btn py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">2</button>
+                  <button type="button" data-conf="3" class="conf-btn py-2 rounded-lg border border-indigo-600 bg-indigo-50 text-xs font-semibold text-indigo-700">3</button>
+                  <button type="button" data-conf="4" class="conf-btn py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">4</button>
+                  <button type="button" data-conf="5" class="conf-btn py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100">5</button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Save Daily Recap</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP TAB -->
+    <section id="view-roadmap" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="roadmap-search" type="text" placeholder="Search Linux, Python, Docker, Kubernetes, AWS, Terraform..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">All</button>
+          <button type="button" data-filter="remaining" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Remaining</button>
+          <button type="button" data-filter="completed" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Done</button>
+          <button id="btn-open-add-topic" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Custom Topic</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Custom Topic Inline Drawer -->
+      <form id="add-topic-form" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Add New Concept / Blog / Course Topic</h3>
+          <button id="btn-close-add-topic" type="button" class="text-xs text-slate-500 hover:text-slate-800">Cancel</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="custom-topic-step" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium"></select>
+          <select id="custom-topic-level" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Industry-Grade">Industry-Grade</option>
+          </select>
+          <input id="custom-topic-title" type="text" required placeholder="Topic title (e.g., eBPF Observability)" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs" />
+        </div>
+        <input id="custom-topic-detail" type="text" required placeholder="Key concepts, commands, or blog/docs URL..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Add to Roadmap</button>
+      </form>
+
+      <div id="roadmap-list" class="space-y-3"></div>
+    </section>
+
+    <!-- DAILY RECAP TAB -->
+    <section id="view-recap" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">Total Recaps</p>
+          <p id="stat-recaps" class="text-xl font-bold text-slate-900 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">Current Streak</p>
+          <p id="stat-streak" class="text-xl font-bold text-amber-600 mt-0.5">0 days</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">Topics Done</p>
+          <p id="stat-done" class="text-xl font-bold text-indigo-600 mt-0.5">0 / 30</p>
+        </div>
+      </div>
+
+      <div id="recap-history-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TEST & SHARE (GITHUB + LINKEDIN) TAB -->
+    <section id="view-test" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap gap-2">
+        <button id="btn-mode-step-test" type="button" class="flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold transition">Step Mastery Quiz</button>
+        <button id="btn-mode-incident-exam" type="button" class="flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition">Real-World Incident Exam (8 Scenarios)</button>
+      </div>
+
+      <div id="panel-incident-exam" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                Production Outage Simulator
+              </span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">Real-World DevOps Incident Exam</h2>
+              <p class="text-xs text-slate-500">Diagnose how real internet outages rose, pick the first triage command, and choose the production fix.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-xs text-slate-500">Exam Score</p>
+              <p id="incident-exam-score" class="text-lg font-bold text-indigo-600">0 / 8 Solved</p>
+            </div>
+          </div>
+          <div id="incident-exam-list" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <div id="panel-step-test" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Concept Mastery Test -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Concept Mastery Test</h2>
+              <p class="text-xs text-slate-500">Verify your understanding before generating your GitHub README &amp; LinkedIn post.</p>
+            </div>
+            <select id="test-step-select" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800"></select>
+          </div>
+
+          <div id="test-container" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <span id="test-score-badge" class="text-xs font-semibold text-slate-600">Select answers and submit</span>
+            <button id="btn-submit-test" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+              Submit Test &amp; Generate Posts
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: GitHub README.md & LinkedIn Post -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- LinkedIn Post -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                LinkedIn Post Draft
+              </span>
+              <button id="btn-copy-linkedin" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Post</span>
+              </button>
+            </div>
+            <textarea id="linkedin-output" rows="7" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <!-- GitHub README.md -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full">
+                <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+                GitHub README.md
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-copy-readme" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy</span>
+                </button>
+                <button id="btn-download-readme" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>README.md</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="readme-output" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI COACH & LIVE COURSE FEED TAB -->
+    <section id="view-ai" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- AI Coach -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  DevOps AI Coach
+                </span>
+                <span id="ai-mode-badge" class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Built-in Coach Ready</span>
+              </div>
+              <p id="ai-context-label" class="text-xs text-slate-500 mt-1.5">Focused on: Step 1</p>
+            </div>
+            <button id="btn-toggle-key" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 self-start sm:self-auto">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+              <span>Gemini API Key</span>
+            </button>
+          </div>
+
+          <div id="ai-key-panel" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="text-xs text-slate-600">Works offline out-of-the-box. Add a Gemini API key to enable live AI answers directly from your browser.</p>
+            <div class="flex gap-2">
+              <input id="ai-api-key-input" type="password" placeholder="Paste Gemini API key (AIza...)" class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btn-save-api-key" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Save</button>
+              <button id="btn-clear-api-key" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-100">Clear</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-ai-prompt="explain" class="ai-quick-btn px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Explain Topic</button>
+            <button type="button" data-ai-prompt="quiz" class="ai-quick-btn px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">Practice Lab</button>
+            <button type="button" data-ai-prompt="interview" class="ai-quick-btn px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">Interview Prep</button>
+            <button type="button" data-ai-prompt="recap" class="ai-quick-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Review Recaps</button>
+          </div>
+
+          <div id="ai-chat-log" class="space-y-3 max-h-80 overflow-y-auto p-3.5 rounded-xl bg-slate-50 border border-slate-100"></div>
+
+          <form id="ai-chat-form" class="flex gap-2">
+            <input id="ai-chat-input" type="text" placeholder="Ask about Linux, Python scripts, Docker, k8s, AWS, CI/CD..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Ask</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Dynamic DevOps Blog & Course Feed -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Live DevOps Updates</h3>
+              <p class="text-xs text-slate-500">Fresh articles you can add straight to your roadmap.</p>
+            </div>
+            <button id="btn-refresh-feed" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Sync</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-feed-tag="devops" class="feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold">DevOps</button>
+            <button type="button" data-feed-tag="kubernetes" class="feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Kubernetes</button>
+            <button type="button" data-feed-tag="docker" class="feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Docker</button>
+            <button type="button" data-feed-tag="aws" class="feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">AWS</button>
+            <button type="button" data-feed-tag="python" class="feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Python</button>
+          </div>
+
+          <div id="live-feed-list" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deploy & Backup Modal -->
+  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Deploy Online &amp; Backup</h3>
+        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 space-y-2.5">
+        <div>
+          <p class="text-xs font-bold text-indigo-900">Automatic Cloud Sync (Phone &harr; Laptop)</p>
+          <p class="text-[11px] text-indigo-800 mt-0.5">Connect a GitHub Personal Access Token (<code class="font-mono">gist</code> scope) once. Every topic, recap, and test score syncs automatically—no manual import/export needed.</p>
+        </div>
+        <div class="space-y-2">
+          <input id="sync-gh-token" type="password" placeholder="GitHub Token (ghp_... with gist scope)" class="w-full rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="sync-gist-id" type="text" placeholder="Gist ID (leave blank to auto-create on first sync)" class="w-full rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="flex gap-2">
+            <button id="btn-save-sync" type="button" class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save &amp; Sync Now</button>
+            <button id="btn-pull-sync" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">Pull Latest</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-export-json" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy JSON Backup</span>
+        </button>
+        <button id="btn-reset-confirm-open" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+      <div class="space-y-1.5 pt-2 border-t border-slate-100">
+        <label for="import-json-input" class="block text-xs font-medium text-slate-700">Restore from JSON</label>
+        <textarea id="import-json-input" rows="3" placeholder="Paste exported JSON here..." class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button id="btn-import-json" type="button" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Import Progress</button>
+      </div>
+      <div id="reset-confirm-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+        <p class="text-xs font-medium text-rose-800">Reset all completed topics, tests, and recaps?</p>
+        <div class="flex gap-2">
+          <button id="btn-reset-execute" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold">Yes, Reset</button>
+          <button id="btn-reset-cancel" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    const BASE_ROADMAP = [
+      {
+        step: 1,
+        title: "Linux Fundamentals",
+        topics: [
+          { id: "1-1", level: "Beginner", title: "CLI, Filesystem & Permissions", detail: "Bash navigation, pipes, redirection, chmod, chown, and package managers (apt/yum)." },
+          { id: "1-2", level: "Intermediate", title: "Processes, Text Tools & Vim", detail: "ps, top/htop, kill, grep, awk, sed, and editing configs efficiently in vim." },
+          { id: "1-3", level: "Industry-Grade", title: "Systemd, Logs & SSH Hardening", detail: "Manage systemd services, journalctl, logrotate, disk/LVM checks, and SSH key hardening." }
+        ],
+        quiz: [
+          { q: "Which command shows active processes and helps identify a PID to terminate?", opts: ["chmod", "ps aux", "apt update", "mkdir"], ans: 1, exp: "ps aux lists running processes along with their PIDs." },
+          { q: "Which chmod octal value gives owner rwx, group r-x, and others r-x?", opts: ["644", "777", "755", "600"], ans: 2, exp: "7 (rwx), 5 (r-x), 5 (r-x) equals 755." },
+          { q: "Where do you check logs for a failing systemd service?", opts: ["journalctl -u <service>", "vim /etc/hosts", "ls -la /tmp", "ping localhost"], ans: 0, exp: "journalctl -u <service> inspects systemd unit logs." }
+        ]
+      },
+      {
+        step: 2,
+        title: "Networking & Security",
+        topics: [
+          { id: "2-1", level: "Beginner", title: "OSI, TCP/IP & Core Protocols", detail: "Understand HTTP, HTTPS, SSH, TCP vs UDP, and ports." },
+          { id: "2-2", level: "Intermediate", title: "IP, Subnetting, DNS & Packet Inspection", detail: "IPv4/CIDR subnetting, dig/nslookup, and inspecting traffic with Wireshark/tcpdump." },
+          { id: "2-3", level: "Industry-Grade", title: "Firewalls, Reverse Proxies & Load Balancers", detail: "Configure ufw/iptables, Nginx reverse proxy, TLS termination, and L4/L7 load balancing." }
+        ],
+        quiz: [
+          { q: "Which protocol operates securely over port 22 by default?", opts: ["HTTP", "SSH", "DNS", "SMTP"], ans: 1, exp: "SSH uses TCP port 22 by default." },
+          { q: "How many total IP addresses are in a /24 IPv4 subnet?", opts: ["128", "256", "512", "64"], ans: 1, exp: "32 - 24 = 8 host bits -> 2^8 = 256 addresses (254 usable)." },
+          { q: "What is the primary role of a reverse proxy like Nginx in production?", opts: ["Compile Python code", "Terminate TLS and route traffic to backend services", "Replace Git", "Format Linux disks"], ans: 1, exp: "Nginx handles TLS termination, caching, and routing to upstream app servers." }
+        ]
+      },
+      {
+        step: 3,
+        title: "Python & Scripting for DevOps",
+        topics: [
+          { id: "3-1", level: "Beginner", title: "Python Syntax, Data Types & Virtualenvs", detail: "Lists, dicts, loops, functions, pip, and venv for clean automation environments." },
+          { id: "3-2", level: "Intermediate", title: "File Parsing & System Automation", detail: "Parse JSON/YAML/logs, use os, pathlib, subprocess, and requests for health checks." },
+          { id: "3-3", level: "Industry-Grade", title: "AWS Boto3, CLI Tools & Error Handling", detail: "Write idempotent boto3 scripts, argparse CLIs, retries, and structured logging." }
+        ],
+        quiz: [
+          { q: "Which Python standard library module runs shell commands from a script?", opts: ["json", "subprocess", "math", "csv"], ans: 1, exp: "subprocess.run() executes external system commands safely." },
+          { q: "Which SDK is used in Python to automate AWS services like EC2 and S3?", opts: ["boto3", "pandas", "flask", "pytest"], ans: 0, exp: "boto3 is the official AWS SDK for Python." },
+          { q: "Why use virtual environments (venv) for DevOps scripts?", opts: ["To speed up CPU", "To isolate dependencies per project", "To replace Docker", "To encrypt SSH keys"], ans: 1, exp: "venv prevents dependency conflicts across automation tools." }
+        ]
+      },
+      {
+        step: 4,
+        title: "Version Control (Git)",
+        topics: [
+          { id: "4-1", level: "Beginner", title: "Core Git Commands & Remotes", detail: "init, clone, add, commit, push, pull, status, and working with GitHub/GitLab." },
+          { id: "4-2", level: "Intermediate", title: "Branching, Merging & Rebasing", detail: "Feature branches, resolving merge conflicts, and interactive rebase." },
+          { id: "4-3", level: "Industry-Grade", title: "Git Workflows, Hooks & Secret Hygiene", detail: "Trunk-based/GitFlow, PR code reviews, pre-commit hooks, and .gitignore hygiene." }
+        ],
+        quiz: [
+          { q: "Which command downloads remote changes without immediately merging them?", opts: ["git push", "git fetch", "git commit", "git init"], ans: 1, exp: "git fetch updates remote-tracking branches without altering your working tree." },
+          { q: "What does git rebase do compared to git merge?", opts: ["Deletes history", "Replays commits onto a new base for linear history", "Pushes to Docker Hub", "Creates a new repo"], ans: 1, exp: "Rebase moves/replays commits cleanly onto another branch tip." },
+          { q: "How do you prevent accidentally committing .env secrets?", opts: ["Add .env to .gitignore and use pre-commit secret scanning", "Use git pull", "Rename .env to .txt", "Run git status"], ans: 0, exp: ".gitignore plus pre-commit hooks block secrets before they reach remote." }
+        ]
+      },
+      {
+        step: 5,
+        title: "Cloud Engineering (AWS)",
+        topics: [
+          { id: "5-1", level: "Beginner", title: "IAM, EC2 & S3 Basics", detail: "Users, roles, least-privilege policies, launching EC2, and S3 bucket storage." },
+          { id: "5-2", level: "Intermediate", title: "VPC Networking & Managed Databases (RDS)", detail: "Public/private subnets, NAT/IGW, route tables, security groups, and RDS." },
+          { id: "5-3", level: "Industry-Grade", title: "Auto Scaling, ALB, Route 53 & Cost Ops", detail: "Multi-AZ high availability, Application Load Balancers, tagging, and Well-Architected design." }
+        ],
+        quiz: [
+          { q: "Which AWS service manages users, roles, and permissions?", opts: ["EC2", "IAM", "S3", "VPC"], ans: 1, exp: "IAM controls identity and access permissions across AWS." },
+          { q: "Where should production RDS databases be placed inside a VPC?", opts: ["Public subnet with 0.0.0.0/0", "Private subnet with restricted security group", "S3 bucket", "Local laptop"], ans: 1, exp: "Private subnets isolate databases from direct public internet exposure." },
+          { q: "What pairs with EC2 Auto Scaling to distribute incoming HTTP traffic?", opts: ["Application Load Balancer (ALB)", "IAM Role", "AWS Budgets", "CloudTrail"], ans: 0, exp: "ALB distributes HTTP/HTTPS traffic across healthy Auto Scaling targets." }
+        ]
+      },
+      {
+        step: 6,
+        title: "Containers & Microservices (Docker)",
+        topics: [
+          { id: "6-1", level: "Beginner", title: "Containers & Core Docker CLI", detail: "VMs vs containers, docker run, ps, images, logs, exec, and stop." },
+          { id: "6-2", level: "Intermediate", title: "Dockerfiles & Multi-Stage Builds", detail: "Write clean Dockerfiles, optimize layer caching, and shrink image sizes." },
+          { id: "6-3", level: "Industry-Grade", title: "Docker Compose, Volumes & Security", detail: "Multi-service stacks, bridge networks, persistent volumes, and non-root/distroless images." }
+        ],
+        quiz: [
+          { q: "Which command opens an interactive shell inside a running container?", opts: ["docker build", "docker exec -it <id> sh", "docker pull", "docker rm"], ans: 1, exp: "docker exec -it runs an interactive process inside a running container." },
+          { q: "Why use multi-stage Docker builds?", opts: ["To make images larger", "To exclude build tools from the final runtime image", "To disable networking", "To skip Dockerfiles"], ans: 1, exp: "Multi-stage builds copy only compiled artifacts into a minimal runtime image." },
+          { q: "How do you persist database data across container restarts?", opts: ["Use Docker volumes", "Restart the host", "Use ENV variables", "Delete the image"], ans: 0, exp: "Volumes store data outside the container's ephemeral writable layer." }
+        ]
+      },
+      {
+        step: 7,
+        title: "CI/CD Pipelines",
+        topics: [
+          { id: "7-1", level: "Beginner", title: "CI/CD Concepts & GitHub Actions", detail: "Automate lint, test, build, and artifact packaging on every push/PR." },
+          { id: "7-2", level: "Intermediate", title: "Jenkins / GitLab CI & Registries", detail: "Build multi-stage pipelines, push Docker images to ECR/GHCR, and manage runners." },
+          { id: "7-3", level: "Industry-Grade", title: "Blue-Green, Canary & OIDC Security", detail: "Zero-downtime rollouts, automated rollbacks, and keyless OIDC cloud auth." }
+        ],
+        quiz: [
+          { q: "What is the main goal of Continuous Integration (CI)?", opts: ["Manually copy files via FTP", "Automatically build and test code on every commit", "Delete old branches", "Buy servers"], ans: 1, exp: "CI catches integration bugs early via automated builds and tests." },
+          { q: "Which deployment strategy shifts a small percentage of traffic to a new version first?", opts: ["Big Bang", "Canary", "Manual SSH", "Cold Backup"], ans: 1, exp: "Canary releases test a new version on a small traffic slice before full rollout." },
+          { q: "Why prefer OIDC over static AWS access keys in GitHub Actions?", opts: ["Shorter YAML", "Short-lived temporary credentials without stored secrets", "Faster DNS", "Free EC2 instances"], ans: 1, exp: "OIDC issues short-lived tokens per workflow run, eliminating static key leaks." }
+        ]
+      },
+      {
+        step: 8,
+        title: "Infrastructure as Code (IaC)",
+        topics: [
+          { id: "8-1", level: "Beginner", title: "Terraform Basics & Core Workflow", detail: "HCL syntax, providers, resources, terraform init, plan, apply, and destroy." },
+          { id: "8-2", level: "Intermediate", title: "Remote State & Reusable Modules", detail: "S3 + DynamoDB state locking, variables, outputs, and modularized infra." },
+          { id: "8-3", level: "Industry-Grade", title: "Ansible Config Management & Drift Control", detail: "Ansible playbooks/roles for OS config, drift detection, and Pulumi overview." }
+        ],
+        quiz: [
+          { q: "Which Terraform command previews changes before modifying real infrastructure?", opts: ["terraform apply", "terraform plan", "terraform destroy", "terraform fmt"], ans: 1, exp: "terraform plan shows the execution plan without applying changes." },
+          { q: "Why store Terraform state in a remote backend like S3 with locking?", opts: ["To enable team collaboration and prevent concurrent state corruption", "To avoid writing HCL", "To replace Git", "To speed up DNS"], ans: 0, exp: "Remote state + locking keeps team deployments consistent and safe." },
+          { q: "How do Terraform and Ansible complement each other?", opts: ["They do the exact same thing", "Terraform provisions infra; Ansible configures software inside servers", "Ansible replaces AWS", "Terraform is only for CSS"], ans: 1, exp: "Terraform excels at provisioning cloud resources; Ansible excels at OS/app configuration." }
+        ]
+      },
+      {
+        step: 9,
+        title: "Orchestration & Management (Kubernetes)",
+        topics: [
+          { id: "9-1", level: "Beginner", title: "k8s Architecture, Pods & kubectl", detail: "Control plane, worker nodes, Pods, and kubectl get/describe/logs/apply." },
+          { id: "9-2", level: "Intermediate", title: "Deployments, Services & Ingress", detail: "Rolling updates, ClusterIP/LoadBalancer services, ConfigMaps, and Secrets." },
+          { id: "9-3", level: "Industry-Grade", title: "Helm, HPA Autoscaling & Production Probes", detail: "Helm charts, liveness/readiness probes, resource limits, RBAC, and EKS/GKE ops." }
+        ],
+        quiz: [
+          { q: "Which Kubernetes object ensures a desired number of Pod replicas stay running?", opts: ["ConfigMap", "Deployment / ReplicaSet", "Ingress", "Secret"], ans: 1, exp: "Deployments manage ReplicaSets to maintain the desired Pod count." },
+          { q: "What happens if a container's readinessProbe fails?", opts: ["Pod is deleted immediately", "Pod is removed from Service endpoints until ready", "Node shuts down", "Image is rebuilt"], ans: 1, exp: "Failing readiness stops traffic from routing to that Pod without killing it." },
+          { q: "What does HPA (Horizontal Pod Autoscaler) scale based on?", opts: ["Git commits", "CPU/memory or custom metrics", "S3 bucket size", "YAML indentation"], ans: 1, exp: "HPA adjusts replica counts based on observed resource or custom metrics." }
+        ]
+      },
+      {
+        step: 10,
+        title: "Monitoring, Logging & SRE",
+        topics: [
+          { id: "10-1", level: "Beginner", title: "Prometheus Metrics & Grafana Dashboards", detail: "Scrape exporters, write PromQL queries, and visualize golden signals." },
+          { id: "10-2", level: "Intermediate", title: "Alerting, SLIs & SLOs", detail: "Configure Alertmanager rules, error budgets, and actionable alerts." },
+          { id: "10-3", level: "Industry-Grade", title: "Centralized Logging & Incident Runbooks", detail: "ELK / Loki / Fluentd / AWS CloudWatch logs, tracing, and post-mortems." }
+        ],
+        quiz: [
+          { q: "Which are the four 'Golden Signals' of monitoring?", opts: ["CPU, RAM, Disk, Swap", "Latency, Traffic, Errors, Saturation", "Git, Docker, k8s, AWS", "HTTP, SSH, DNS, TCP"], ans: 1, exp: "Google SRE defines Latency, Traffic, Errors, and Saturation as the four golden signals." },
+          { q: "In Prometheus + Grafana, which tool scrapes and stores time-series metrics?", opts: ["Grafana", "Prometheus", "Fluentd", "Ansible"], ans: 1, exp: "Prometheus scrapes and stores metrics; Grafana visualizes them." },
+          { q: "Why centralize logs with ELK, Loki, or CloudWatch?", opts: ["To search logs across ephemeral containers and nodes in one place", "To replace CI/CD", "To compile Python", "To block HTTP traffic"], ans: 0, exp: "Containers are ephemeral, so centralized logging preserves searchable history." }
+        ]
+      }
+    ];
+
+    const INCIDENTS = [
+      {
+        id: "inc-1",
+        title: "GitLab Primary Database Deletion & Backup Failure (2017)",
+        category: "Linux & Databases",
+        howItRose: "During high load and replication lag, an engineer ran rm -rf on what they thought was a secondary DB directory, accidentally wiping ~300GB of the live primary PostgreSQL directory—and 5 backup mechanisms were found to be misconfigured or untested.",
+        question: "What is the #1 operational lesson and immediate prevention control for this outage?",
+        opts: [
+          "Disable all database replication",
+          "Automate regular backup-restore drills and require host-verified prompts before destructive commands",
+          "Store backups on the same disk as primary data",
+          "Never use PostgreSQL in production"
+        ],
+        ans: 1,
+        triage: "Check replication lag, verify available snapshots (LVM/cloud snapshots), and confirm backup integrity before any manual cleanup.",
+        fix: "Automate periodic restore tests (untested backups = no backups), use distinct terminal prompts for prod vs staging, and take immutable snapshots before maintenance."
+      },
+      {
+        id: "inc-2",
+        title: "Cloudflare Bot Management Feature File Outage (Nov 2025)",
+        category: "Config & CI/CD",
+        howItRose: "A database permissions change caused a SQL query generating the Bot Management feature file to return duplicate rows, doubling the file size and crashing proxy workers with elevated HTTP 5xx errors.",
+        question: "How do you tackle and prevent generated config files from taking down production?",
+        opts: [
+          "Validate schema/size limits in CI, roll out in stages, and keep fast automated rollback",
+          "Stop using databases altogether",
+          "Restart all servers every 5 minutes",
+          "Disable HTTP 5xx error logging"
+        ],
+        ans: 0,
+        triage: "Compare recent config/feature file diffs and sizes against baseline; roll back to the last known-good artifact immediately.",
+        fix: "Treat generated config files like code: enforce strict schema & size-limit assertions, staged canary propagation, and instant rollback."
+      },
+      {
+        id: "inc-3",
+        title: "AWS us-east-1 DynamoDB DNS Race Condition (Oct 2025)",
+        category: "Cloud & DNS",
+        howItRose: "A race condition between two concurrent copies of DynamoDB's DNS automation overwrote records, leaving dynamodb.us-east-1.amazonaws.com with zero IP addresses.",
+        question: "What prevents two automation jobs from corrupting shared DNS or cloud state simultaneously?",
+        opts: [
+          "Running cron jobs every second",
+          "Distributed locking / leader election + sanity checks before publishing empty DNS records",
+          "Hardcoding IPs inside application HTML",
+          "Turning off DNS caching"
+        ],
+        ans: 1,
+        triage: "Verify DNS resolution with dig/nslookup across resolvers and check automation job logs for overlapping runs.",
+        fix: "Use distributed locks (or Terraform/DynamoDB state locking), reject empty DNS record sets automatically, and design multi-region failover."
+      },
+      {
+        id: "inc-4",
+        title: "Meta / Facebook Global BGP Outage (Oct 2021)",
+        category: "Networking & BGP",
+        howItRose: "A backbone router configuration command withdrew all BGP routes to Meta's data centers, taking DNS offline and locking engineers out of remote internal recovery tools.",
+        question: "When BGP/DNS goes down and locks out your normal VPN, what is essential to tackle it?",
+        opts: [
+          "Wait for DNS TTL to expire in 72 hours",
+          "Out-of-band (OOB) management access + pre-change config validation + staged rollouts",
+          "Delete all firewall rules",
+          "Run docker system prune"
+        ],
+        ans: 1,
+        triage: "Verify BGP route advertisements from external looking-glass/monitors and access routers via independent out-of-band console.",
+        fix: "Maintain independent out-of-band access, validate router commands in simulation/staging, and roll out backbone changes gradually."
+      },
+      {
+        id: "inc-5",
+        title: "Reddit Kubernetes CNI Outage After Upgrade (2023)",
+        category: "Kubernetes",
+        howItRose: "During a cluster upgrade, a node label was removed that the CNI networking plugin's DaemonSet selector depended on, breaking Pod-to-Pod networking across nodes.",
+        question: "How do you diagnose and prevent a Kubernetes upgrade from breaking CNI networking?",
+        opts: [
+          "Audit DaemonSet/CNI label selectors before upgrades and test on a staging cluster first",
+          "Delete kube-system namespace",
+          "Set replicas to 0 on all Deployments",
+          "Disable RBAC"
+        ],
+        ans: 0,
+        triage: "Run kubectl get pods -n kube-system and kubectl describe ds to check why CNI pods aren't scheduled on nodes.",
+        fix: "Pin and audit node selectors/tolerations before cluster upgrades, and use canary node pools."
+      },
+      {
+        id: "inc-6",
+        title: "Linux Server Disk 100% Full (But du Shows Free Space)",
+        category: "Linux Troubleshooting",
+        howItRose: "Application writes fail with 'No space left on device'. df -h shows /var at 100%, yet du -sh /var/* only accounts for 40% of the disk.",
+        question: "Why does df disagree with du, and how do you fix it safely without rebooting?",
+        opts: [
+          "The CPU is overheating; run chmod 777 /",
+          "A running process still holds an open file handle to a deleted log file; find it with lsof +L1 and reload/restart that service",
+          "Run rm -rf /var/lib",
+          "Reinstall Linux"
+        ],
+        ans: 1,
+        triage: "Run df -h, then lsof +L1 (or lsof | grep deleted) to find the PID holding large deleted files.",
+        fix: "Gracefully reload/restart the holding process (or truncate logs with : > file.log instead of rm) and configure logrotate."
+      },
+      {
+        id: "inc-7",
+        title: "Kubernetes Pod Stuck in OOMKilled / CrashLoopBackOff",
+        category: "Kubernetes & Containers",
+        howItRose: "After a traffic spike, production pods repeatedly restart with Exit Code 137 and status OOMKilled, causing 502 errors at the Ingress.",
+        question: "Which command sequence confirms OOMKilled and what is the proper fix?",
+        opts: [
+          "kubectl describe pod <name> & kubectl logs --previous; fix memory leak/JVM heap and set realistic memory requests/limits",
+          "kubectl delete namespace default",
+          "Increase CPU limit to 100 cores only",
+          "Disable liveness probes permanently"
+        ],
+        ans: 0,
+        triage: "Inspect Exit Code 137 via kubectl describe pod and check memory graphs in Prometheus/Grafana.",
+        fix: "Profile and fix the memory leak (or tune heap/worker concurrency), set accurate requests/limits, and configure HPA."
+      },
+      {
+        id: "inc-8",
+        title: "CI/CD Pipeline Succeeds, But Production Still Runs Old Code",
+        category: "CI/CD & Docker",
+        howItRose: "GitHub Actions built and pushed the Docker image with tag :latest, Kubernetes deployment succeeded, yet users still see yesterday's version.",
+        question: "Why did Kubernetes not pull the new code, and how do you fix it industry-grade?",
+        opts: [
+          "Mutable :latest tag + imagePullPolicy: IfNotPresent; switch to immutable Git SHA tags (e.g., :a1b2c3d)",
+          "Add more echo statements in Bash",
+          "Restart the developer's laptop",
+          "Switch from Git to ZIP files"
+        ],
+        ans: 0,
+        triage: "Run kubectl describe pod and compare the running Image ID/digest against the CI registry push.",
+        fix: "Never deploy :latest in production—tag images with immutable Git commit SHAs and update manifests via GitOps/Helm."
+      }
+    ];
+
+    const STORAGE_KEY = "devops_roadmap_tracker_v2";
+
+    let state = {
+      completedIds: [],
+      currentTopicId: "1-1",
+      recaps: [],
+      customTopics: [],
+      testScores: {},
+      incidentScores: {},
+      activeTab: "today",
+      filter: "all",
+      search: "",
+      selectedConfidence: 3,
+      geminiApiKey: "",
+      ghToken: "",
+      gistId: "",
+      syncStatus: "Local",
+      alarmEnabled: false,
+      lastAlarmDate: "",
+      aiMessages: [],
+      feedTag: "devops",
+      feedItems: []
+    };
+
+    function getRoadmap() {
+      return BASE_ROADMAP.map(stepObj => {
+        const extras = state.customTopics.filter(ct => ct.step === stepObj.step);
+        return { ...stepObj, topics: [...stepObj.topics, ...extras] };
+      });
+    }
+
+    function getFlatTopics() {
+      return getRoadmap().flatMap(s =>
+        s.topics.map(t => ({ ...t, step: s.step, stepTitle: s.title }))
+      );
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("devops_roadmap_tracker_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.completedIds)) state.completedIds = parsed.completedIds;
+          if (Array.isArray(parsed.recaps)) state.recaps = parsed.recaps;
+          if (Array.isArray(parsed.customTopics)) state.customTopics = parsed.customTopics;
+          if (parsed.testScores && typeof parsed.testScores === "object") state.testScores = parsed.testScores;
+          if (parsed.incidentScores && typeof parsed.incidentScores === "object") state.incidentScores = parsed.incidentScores;
+          if (typeof parsed.geminiApiKey === "string") state.geminiApiKey = parsed.geminiApiKey;
+          if (typeof parsed.ghToken === "string") state.ghToken = parsed.ghToken;
+          if (typeof parsed.gistId === "string") state.gistId = parsed.gistId;
+          if (typeof parsed.alarmEnabled === "boolean") state.alarmEnabled = parsed.alarmEnabled;
+          if (typeof parsed.lastAlarmDate === "string") state.lastAlarmDate = parsed.lastAlarmDate;
+          const flat = getFlatTopics();
+          if (typeof parsed.currentTopicId === "string" && flat.some(t => t.id === parsed.currentTopicId)) {
+            state.currentTopicId = parsed.currentTopicId;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function updateSyncLabel(text) {
+      state.syncStatus = text;
+      const el = document.getElementById("sync-status-label");
+      if (el) el.textContent = text;
+    }
+
+    async function pushCloudSync() {
+      if (!state.ghToken) return;
+      updateSyncLabel("Syncing...");
+      const payload = JSON.stringify({
+        completedIds: state.completedIds,
+        currentTopicId: state.currentTopicId,
+        recaps: state.recaps,
+        customTopics: state.customTopics,
+        testScores: state.testScores,
+        incidentScores: state.incidentScores,
+        updatedAt: Date.now()
+      }, null, 2);
+
+      try {
+        const url = state.gistId
+          ? `https://api.github.com/gists/${encodeURIComponent(state.gistId)}`
+          : "https://api.github.com/gists";
+        const method = state.gistId ? "PATCH" : "POST";
+        const body = state.gistId
+          ? { files: { "devops-tracker-state.json": { content: payload } } }
+          : { description: "DevOps Roadmap Tracker Cloud Sync", public: false, files: { "devops-tracker-state.json": { content: payload } } };
+
+        const res = await fetch(url, {
+          method,
+          headers: {
+            "Authorization": `Bearer ${state.ghToken}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error("Sync failed");
+        const data = await res.json();
+        if (!state.gistId && data.id) {
+          state.gistId = data.id;
+          const gistInput = document.getElementById("sync-gist-id");
+          if (gistInput) gistInput.value = data.id;
+          try {
+            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+            raw.gistId = data.id;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+          } catch (e) {}
+        }
+        updateSyncLabel("Synced");
+      } catch (e) {
+        updateSyncLabel("Sync Error");
+      }
+    }
+
+    async function pullCloudSync(silent) {
+      if (!state.ghToken || !state.gistId) return;
+      updateSyncLabel("Pulling...");
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(state.gistId)}`, {
+          headers: {
+            "Authorization": `Bearer ${state.ghToken}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error("Pull failed");
+        const data = await res.json();
+        const content = data?.files?.["devops-tracker-state.json"]?.content;
+        if (content) {
+          const parsed = JSON.parse(content);
+          if (Array.isArray(parsed.completedIds)) state.completedIds = parsed.completedIds;
+          if (Array.isArray(parsed.recaps)) state.recaps = parsed.recaps;
+          if (Array.isArray(parsed.customTopics)) state.customTopics = parsed.customTopics;
+          if (parsed.testScores && typeof parsed.testScores === "object") state.testScores = parsed.testScores;
+          if (parsed.incidentScores && typeof parsed.incidentScores === "object") state.incidentScores = parsed.incidentScores;
+          if (typeof parsed.currentTopicId === "string") state.currentTopicId = parsed.currentTopicId;
+          saveState(true);
+          renderAll();
+          updateSyncLabel("Synced");
+          if (!silent) showToast("Pulled latest progress from cloud!");
+        }
+      } catch (e) {
+        updateSyncLabel("Sync Error");
+        if (!silent) showToast("Could not pull from Gist.");
+      }
+    }
+
+    function saveState(skipCloud) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completedIds: state.completedIds,
+          currentTopicId: state.currentTopicId,
+          recaps: state.recaps,
+          customTopics: state.customTopics,
+          testScores: state.testScores,
+          incidentScores: state.incidentScores,
+          geminiApiKey: state.geminiApiKey,
+          ghToken: state.ghToken,
+          gistId: state.gistId,
+          alarmEnabled: state.alarmEnabled,
+          lastAlarmDate: state.lastAlarmDate
+        }));
+      } catch (e) {}
+      if (!skipCloud && state.ghToken) {
+        clearTimeout(window._syncTimer);
+        window._syncTimer = setTimeout(() => pushCloudSync(), 800);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function calculateStreak() {
+      if (!state.recaps.length) return 0;
+      const dates = Array.from(new Set(state.recaps.map(r => r.date))).sort().reverse();
+      const today = getTodayISO();
+      let streak = 0;
+      let cursor = new Date(today + "T00:00:00");
+      if (dates[0] !== today) cursor.setDate(cursor.getDate() - 1);
+      for (let i = 0; i < dates.length; i++) {
+        const expected = cursor.toISOString().slice(0, 10);
+        if (dates.includes(expected)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else break;
+      }
+      return streak;
+    }
+
+    function getNextTopic(currentId) {
+      const flat = getFlatTopics();
+      const idx = flat.findIndex(t => t.id === currentId);
+      for (let i = idx + 1; i < flat.length; i++) {
+        if (!state.completedIds.includes(flat[i].id)) return flat[i];
+      }
+      for (let i = 0; i < flat.length; i++) {
+        if (!state.completedIds.includes(flat[i].id) && flat[i].id !== currentId) return flat[i];
+      }
+      return null;
+    }
+
+    function levelBadgeClass(level) {
+      if (level === "Industry-Grade") return "bg-purple-50 text-purple-700";
+      if (level === "Intermediate") return "bg-amber-50 text-amber-700";
+      return "bg-emerald-50 text-emerald-700";
+    }
+
+    function renderHeader() {
+      const flat = getFlatTopics();
+      const total = flat.length;
+      const done = state.completedIds.filter(id => flat.some(t => t.id === id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-label").textContent = `${done} of ${total} topics completed`;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      const streak = calculateStreak();
+      document.getElementById("header-streak").textContent = `${streak} day streak`;
+      document.getElementById("today-streak-badge").textContent = `${streak}d`;
+    }
+
+    function renderAlarmButton() {
+      const btn = document.getElementById("btn-alarm-toggle");
+      const lbl = document.getElementById("alarm-btn-label");
+      if (state.alarmEnabled) {
+        btn.classList.add("border-indigo-300", "bg-indigo-50", "text-indigo-700");
+        lbl.textContent = "1:35 PM On";
+      } else {
+        btn.classList.remove("border-indigo-300", "bg-indigo-50", "text-indigo-700");
+        lbl.textContent = "1:35 PM Off";
+      }
+    }
+
+    function renderToday() {
+      const roadmap = getRoadmap();
+      const flat = getFlatTopics();
+      const current = flat.find(t => t.id === state.currentTopicId) || flat[0];
+      const stepObj = roadmap.find(s => s.step === current.step);
+      const next = getNextTopic(current.id);
+
+      document.getElementById("current-step-badge").textContent = `Step ${current.step} of ${roadmap.length}`;
+      const lvlBadge = document.getElementById("current-level-badge");
+      lvlBadge.textContent = current.level || "Beginner";
+      lvlBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-semibold ${levelBadgeClass(current.level)}`;
+
+      document.getElementById("current-step-title").textContent = `Step ${current.step}: ${current.stepTitle}`;
+      document.getElementById("current-topic-title").textContent = current.title;
+      document.getElementById("current-topic-tools").textContent = current.detail;
+
+      document.getElementById("current-step-subtopics").innerHTML = stepObj.topics.map(t => {
+        const isDone = state.completedIds.includes(t.id);
+        const isCurr = t.id === current.id;
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl ${isCurr ? "bg-indigo-50/70 border border-indigo-200" : "hover:bg-slate-50"}">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" data-toggle-topic="${t.id}" ${isDone ? "checked" : ""} class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-xs sm:text-sm truncate ${isDone ? "line-through text-slate-400" : "text-slate-800 font-medium"}">${t.title}</span>
+            </label>
+            <span class="hidden sm:inline px-1.5 py-0.5 rounded text-[10px] font-semibold ${levelBadgeClass(t.level)}">${t.level}</span>
+            ${isCurr ? `<span class="text-[11px] font-semibold text-indigo-600 shrink-0">Active</span>` : `<button type="button" data-focus-topic="${t.id}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-600 shrink-0">Focus</button>`}
+          </div>
+        `;
+      }).join("");
+
+      if (next) {
+        document.getElementById("next-step-badge").textContent = `Step ${next.step} · ${next.level}`;
+        document.getElementById("next-topic-title").textContent = `${next.title} (${next.stepTitle})`;
+        document.getElementById("next-topic-desc").textContent = next.detail;
+      } else {
+        document.getElementById("next-step-badge").textContent = "All Complete";
+        document.getElementById("next-topic-title").textContent = "Industry-Grade Roadmap Completed!";
+        document.getElementById("next-topic-desc").textContent = "You've checked off every topic. Head to Test & Share to export your GitHub README & LinkedIn post.";
+      }
+
+      document.getElementById("today-date-label").textContent = new Date().toLocaleDateString(undefined, {
+        weekday: "long", year: "numeric", month: "short", day: "numeric"
+      });
+
+      document.getElementById("recap-topic-select").innerHTML = flat.map(t =>
+        `<option value="${t.id}" ${t.id === current.id ? "selected" : ""}>Step ${t.step}: ${t.title}</option>`
+      ).join("");
+    }
+
+    function renderRoadmap() {
+      const roadmap = getRoadmap();
+      const container = document.getElementById("roadmap-list");
+      const q = state.search.trim().toLowerCase();
+
+      document.getElementById("custom-topic-step").innerHTML = roadmap.map(s =>
+        `<option value="${s.step}">Step ${s.step}: ${s.title}</option>`
+      ).join("");
+
+      const html = roadmap.map(stepObj => {
+        const filteredTopics = stepObj.topics.filter(t => {
+          const isDone = state.completedIds.includes(t.id);
+          if (state.filter === "completed" && !isDone) return false;
+          if (state.filter === "remaining" && isDone) return false;
+          if (q && !`${stepObj.title} ${t.title} ${t.detail} ${t.level}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!filteredTopics.length) return "";
+        const doneCount = stepObj.topics.filter(t => state.completedIds.includes(t.id)).length;
+        const allDone = doneCount === stepObj.topics.length;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${allDone ? "bg-emerald-100 text-emerald-700" : "bg-indigo-100 text-indigo-700"}">${stepObj.step}</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">${stepObj.title}</h3>
+              </div>
+              <span class="text-xs font-semibold ${allDone ? "text-emerald-600" : "text-slate-500"} shrink-0">${doneCount}/${stepObj.topics.length}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${filteredTopics.map(t => {
+                const isDone = state.completedIds.includes(t.id);
+                const isCurr = t.id === state.currentTopicId;
+                return `
+                  <div class="px-4 py-3 flex items-start justify-between gap-3 ${isCurr ? "bg-indigo-50/40" : ""}">
+                    <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" data-toggle-topic="${t.id}" ${isDone ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <p class="text-sm font-semibold ${isDone ? "line-through text-slate-400" : "text-slate-900"}">${t.title}</p>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${levelBadgeClass(t.level)}">${t.level}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">${t.detail}</p>
+                      </div>
+                    </label>
+                    ${isCurr
+                      ? `<span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[11px] font-semibold shrink-0">Current</span>`
+                      : `<button type="button" data-focus-topic="${t.id}" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 text-[11px] font-medium text-slate-600 shrink-0 transition">Set Current</button>`
+                    }
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No topics match your current search or filter.</div>`;
+    }
+
+    function renderRecaps() {
+      const flat = getFlatTopics();
+      const streak = calculateStreak();
+      document.getElementById("stat-recaps").textContent = String(state.recaps.length);
+      document.getElementById("stat-streak").textContent = `${streak} ${streak === 1 ? "day" : "days"}`;
+      document.getElementById("stat-done").textContent = `${state.completedIds.length} / ${flat.length}`;
+
+      const list = document.getElementById("recap-history-list");
+      if (!state.recaps.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2"><p class="text-sm font-semibold text-slate-800">No daily recaps logged yet</p><p class="text-xs text-slate-500">Log what you practiced on the Today tab to build your streak.</p></div>`;
+        return;
+      }
+
+      const sorted = [...state.recaps].sort((a, b) => b.createdAt - a.createdAt);
+      list.innerHTML = sorted.map(r => {
+        const topic = flat.find(t => t.id === r.topicId);
+        const topicLabel = topic ? `Step ${topic.step}: ${topic.title}` : "DevOps Topic";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${r.date}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-medium">${topicLabel}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-amber-600">Confidence ${r.confidence}/5</span>
+                <button type="button" data-delete-recap="${r.id}" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Delete recap">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700 whitespace-pre-line">${r.summary.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderIncidentExam() {
+      const solvedCount = Object.values(state.incidentScores).filter(Boolean).length;
+      document.getElementById("incident-exam-score").textContent = `${solvedCount} / ${INCIDENTS.length} Solved`;
+      document.getElementById("incident-exam-list").innerHTML = INCIDENTS.map((inc, idx) => {
+        const solved = state.incidentScores[inc.id];
+        return `
+          <div class="p-4 rounded-2xl border ${solved === true ? "border-emerald-200 bg-emerald-50/30" : "border-slate-200 bg-slate-50/60"} space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-semibold">${inc.category}</span>
+              ${solved === true ? `<span class="text-xs font-bold text-emerald-700">Solved</span>` : `<span class="text-xs font-medium text-slate-500">Scenario ${idx + 1}</span>`}
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${inc.title}</h3>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700">
+              <span class="font-bold text-rose-700">How the issue rose:</span> ${inc.howItRose}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-900">${inc.question}</p>
+            <div class="space-y-1.5">
+              ${inc.opts.map((opt, oIdx) => `
+                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input type="radio" name="inc-${inc.id}" value="${oIdx}" class="mt-0.5 text-indigo-600 focus:ring-indigo-500" />
+                  <span>${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+            <button type="button" data-check-incident="${inc.id}" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Check Answer &amp; View Postmortem</button>
+            <div id="inc-feedback-${inc.id}" class="${solved ? "" : "hidden"} p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1.5">
+              <p id="inc-status-${inc.id}" class="font-bold ${solved ? "text-emerald-700" : "text-slate-800"}">${solved ? "Correct! Production Postmortem:" : ""}</p>
+              <p class="text-slate-700"><span class="font-semibold text-slate-900">How to tackle (Triage):</span> ${inc.triage}</p>
+              <p class="text-slate-700"><span class="font-semibold text-slate-900">How to solve &amp; prevent:</span> ${inc.fix}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTestAndShare() {
+      renderIncidentExam();
+      const roadmap = getRoadmap();
+      const select = document.getElementById("test-step-select");
+      const current = getFlatTopics().find(t => t.id === state.currentTopicId) || getFlatTopics()[0];
+      const prevVal = Number(select.value) || current.step;
+      select.innerHTML = roadmap.map(s => {
+        const sc = state.testScores[s.step];
+        const tag = sc ? ` (${sc.score}/${sc.total})` : "";
+        return `<option value="${s.step}" ${s.step === prevVal ? "selected" : ""}>Step ${s.step}: ${s.title}${tag}</option>`;
+      }).join("");
+
+      const selectedStep = Number(select.value) || 1;
+      const stepObj = roadmap.find(s => s.step === selectedStep) || roadmap[0];
+
+      document.getElementById("test-container").innerHTML = stepObj.quiz.map((item, qIdx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-xs sm:text-sm font-semibold text-slate-900">${qIdx + 1}. ${item.q}</p>
+          <div class="space-y-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="text-indigo-600 focus:ring-indigo-500" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <p id="quiz-exp-${qIdx}" class="hidden text-xs font-medium pt-1"></p>
+        </div>
+      `).join("");
+
+      const existingScore = state.testScores[selectedStep];
+      document.getElementById("test-score-badge").textContent = existingScore
+        ? `Last Score: ${existingScore.score}/${existingScore.total} (${existingScore.passed ? "Passed" : "Review recommended"})`
+        : "Select answers and submit";
+
+      generateShareOutputs(selectedStep, existingScore);
+    }
+
+    function generateShareOutputs(stepNum, scoreObj) {
+      const roadmap = getRoadmap();
+      const flat = getFlatTopics();
+      const stepObj = roadmap.find(s => s.step === stepNum) || roadmap[0];
+      const doneTotal = state.completedIds.length;
+      const pct = Math.round((doneTotal / flat.length) * 100);
+      const scoreText = scoreObj ? `${scoreObj.score}/${scoreObj.total}` : "In Progress";
+
+      const linkedin = [
+        `Day ${Math.max(1, state.recaps.length)} of my DevOps Engineering journey (Beginner to Industry Grade)!`,
+        ``,
+        `Just completed Step ${stepObj.step}: ${stepObj.title} (Concept Check: ${scoreText}).`,
+        ``,
+        `Key areas covered:`,
+        ...stepObj.topics.map(t => `- ${t.title} (${t.level}): ${t.detail}`),
+        ``,
+        `Overall Roadmap Progress: ${pct}% (${doneTotal}/${flat.length} milestones).`,
+        `Documenting every hands-on lab and script on GitHub as I build toward production-grade DevOps & SRE.`,
+        ``,
+        `#DevOps #CloudEngineering #Linux #Docker #Kubernetes #AWS #CICD #LearnInPublic`
+      ].join("\n");
+
+      const readme = [
+        `# DevOps Engineering Roadmap Tracker (Beginner to Industry Grade)`,
+        ``,
+        `![Progress](https://img.shields.io/badge/Progress-${pct}%25-4f46e5) ![Streak](https://img.shields.io/badge/Study%20Streak-${calculateStreak()}%20days-f59e0b)`,
+        ``,
+        `## Current Focus: Step ${stepObj.step} — ${stepObj.title}`,
+        `- **Mastery Test Score:** ${scoreText}`,
+        `- **Topics Covered:**`,
+        ...stepObj.topics.map(t => `  - [${state.completedIds.includes(t.id) ? "x" : " "}] **${t.title}** (*${t.level}*) — ${t.detail}`),
+        ``,
+        `## Full 10-Step Curriculum Progress`,
+        ...roadmap.map(s => {
+          const done = s.topics.filter(t => state.completedIds.includes(t.id)).length;
+          const tScore = state.testScores[s.step] ? ` | Test: ${state.testScores[s.step].score}/${state.testScores[s.step].total}` : "";
+          return `- **Step ${s.step}: ${s.title}** — ${done}/${s.topics.length} completed${tScore}`;
+        }),
+        ``,
+        `## Recent Daily Recaps`,
+        ...(state.recaps.length
+          ? [...state.recaps].slice(-5).reverse().map(r => `- **${r.date}** (Confidence ${r.confidence}/5): ${r.summary}`)
+          : [`- Started tracking my daily DevOps practice.`])
+      ].join("\n");
+
+      document.getElementById("linkedin-output").value = linkedin;
+      document.getElementById("readme-output").value = readme;
+    }
+
+    function renderAI() {
+      const flat = getFlatTopics();
+      const current = flat.find(t => t.id === state.currentTopicId) || flat[0];
+      document.getElementById("ai-context-label").textContent = `Focused on: Step ${current.step} · ${current.title} (${current.level})`;
+      const badge = document.getElementById("ai-mode-badge");
+      badge.textContent = state.geminiApiKey ? "Live Gemini AI Connected" : "Built-in Coach Ready";
+
+      const log = document.getElementById("ai-chat-log");
+      if (!state.aiMessages.length) {
+        state.aiMessages.push({
+          role: "assistant",
+          text: `Hi! I'm tracking your Beginner-to-Industry-Grade DevOps path. You're on Step ${current.step}: ${current.title}. Tap a quick button above or ask any question!`
+        });
+      }
+      log.innerHTML = state.aiMessages.map(m => {
+        const isUser = m.role === "user";
+        const safeText = m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+        return `<div class="flex ${isUser ? "justify-end" : "justify-start"}"><div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${isUser ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-800"}">${safeText}</div></div>`;
+      }).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function fetchLiveFeed(tag) {
+      state.feedTag = tag || state.feedTag;
+      document.querySelectorAll(".feed-tag-btn").forEach(b => {
+        const active = b.dataset.feedTag === state.feedTag;
+        b.className = active
+          ? "feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold"
+          : "feed-tag-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold";
+      });
+
+      const list = document.getElementById("live-feed-list");
+      list.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Fetching latest ${state.feedTag} articles...</p>`;
+
+      try {
+        const res = await fetch(`https://dev.to/api/articles?tag=${encodeURIComponent(state.feedTag)}&per_page=6`);
+        if (!res.ok) throw new Error("Feed error");
+        const articles = await res.json();
+        state.feedItems = articles.map(a => ({
+          title: a.title,
+          url: a.url,
+          author: a.user?.name || "Community",
+          readingTime: a.reading_time_minutes || 5
+        }));
+      } catch (e) {
+        state.feedItems = [
+          { title: "Kubernetes Production Readiness Checklist", url: "https://kubernetes.io/docs/concepts/overview/", author: "Kubernetes Docs", readingTime: 6 },
+          { title: "Docker Multi-Stage Builds Best Practices", url: "https://docs.docker.com/build/building/multi-stage/", author: "Docker Docs", readingTime: 5 },
+          { title: "Python Boto3 Automation Patterns for AWS", url: "https://boto3.amazonaws.com/v1/documentation/api/latest/index.html", author: "AWS SDK Docs", readingTime: 7 }
+        ];
+      }
+
+      list.innerHTML = state.feedItems.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-900 hover:text-indigo-600 block">${item.title}</a>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">${item.author} · ${item.readingTime} min read</span>
+            <button type="button" data-add-feed-idx="${idx}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">+ Add to Roadmap</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildOfflineCoachReply(kind, userText) {
+      const flat = getFlatTopics();
+      const current = flat.find(t => t.id === state.currentTopicId) || flat[0];
+      const next = getNextTopic(current.id);
+      if (kind === "explain") {
+        return `Step ${current.step} (${current.level}): ${current.title}\n• Core Focus: ${current.detail}\n• Hands-On Lab: Practice 3–5 real commands or scripts for "${current.title}", document errors encountered, and verify outputs.\n• Next Up: ${next ? next.title : "Roadmap Complete!"}`;
+      }
+      if (kind === "quiz") {
+        return `Practice Lab (${current.title}):\n1. Set up a mini sandbox or script covering: ${current.detail}\n2. Break one configuration intentionally and debug it using logs.\n3. Head to the "Test & Share" tab to take the graded Step ${current.step} test!`;
+      }
+      if (kind === "interview") {
+        return `Industry-Grade Interview Question (Step ${current.step} · ${current.title}):\n"How would you troubleshoot and automate '${current.title}' in a production environment?"\nTip: Explain architecture -> automation tool -> monitoring/rollback.`;
+      }
+      if (kind === "recap") {
+        if (!state.recaps.length) return `No recaps yet. Log your first recap on the Today tab to start tracking your streak!`;
+        const recent = [...state.recaps].slice(-3).reverse().map(r => `• ${r.date} (${r.confidence}/5): ${r.summary}`).join("\n");
+        return `Recent Recaps (${state.recaps.length} total, ${calculateStreak()}d streak):\n${recent}`;
+      }
+      return `Focused on Step ${current.step} (${current.title}): ${current.detail}\nQuestion: "${userText}"\nAdd a Gemini API key above for live conversational answers, or test your skills in the Test & Share tab.`;
+    }
+
+    async function handleAICoach(kind, customText) {
+      const flat = getFlatTopics();
+      const current = flat.find(t => t.id === state.currentTopicId) || flat[0];
+      const promptMap = {
+        explain: `Explain "${current.title}" (${current.level}) with a practical DevOps example.`,
+        quiz: `Give me a hands-on lab task for "${current.title}".`,
+        interview: `Ask me an industry-grade DevOps interview question on "${current.title}".`,
+        recap: "Summarize my recent daily recaps and next focus."
+      };
+      const userMsg = customText || promptMap[kind] || "Help me study today's topic.";
+      state.aiMessages.push({ role: "user", text: userMsg });
+      renderAI();
+
+      if (state.geminiApiKey) {
+        try {
+          const systemPrompt = `You are a DevOps & SRE Mentor. User is on Step ${current.step} (${current.stepTitle}) - ${current.title} (${current.level}: ${current.detail}). Completed ${state.completedIds.length}/${flat.length}. Answer concisely with practical commands/Python/YAML where helpful.`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: systemPrompt + "\n\nUser: " + userMsg }] }] })
+          });
+          if (!res.ok) throw new Error("API error");
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || buildOfflineCoachReply(kind, userMsg);
+          state.aiMessages.push({ role: "assistant", text: reply.trim() });
+          renderAI();
+          return;
+        } catch (err) {
+          state.aiMessages.push({ role: "assistant", text: `(Offline fallback) ` + buildOfflineCoachReply(kind, userMsg) });
+          renderAI();
+          return;
+        }
+      }
+      state.aiMessages.push({ role: "assistant", text: buildOfflineCoachReply(kind, userMsg) });
+      renderAI();
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.42);
+        });
+      } catch (e) {}
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderAlarmButton();
+      renderToday();
+      renderRoadmap();
+      renderRecaps();
+      renderTestAndShare();
+      renderAI();
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["today", "roadmap", "recap", "test", "ai"].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tab);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+      if (tab === "ai" && !state.feedItems.length) {
+        fetchLiveFeed(state.feedTag);
+      }
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied!`)).catch(() => showToast("Select and copy manually."));
+      } else {
+        showToast("Select and copy manually.");
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btn-jump-roadmap").addEventListener("click", () => switchTab("roadmap"));
+    document.getElementById("btn-today-take-test").addEventListener("click", () => {
+      const current = getFlatTopics().find(t => t.id === state.currentTopicId) || getFlatTopics()[0];
+      document.getElementById("test-step-select").value = String(current.step);
+      renderTestAndShare();
+      switchTab("test");
+    });
+
+    document.getElementById("btn-complete-current").addEventListener("click", () => {
+      if (!state.completedIds.includes(state.currentTopicId)) {
+        state.completedIds.push(state.currentTopicId);
+      }
+      const next = getNextTopic(state.currentTopicId);
+      if (next) {
+        state.currentTopicId = next.id;
+        showToast(`Completed! Up next: ${next.title}`);
+      } else {
+        showToast("Awesome! Every topic in the roadmap is complete.");
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.body.addEventListener("change", (e) => {
+      const id = e.target.dataset.toggleTopic;
+      if (!id) return;
+      if (e.target.checked) {
+        if (!state.completedIds.includes(id)) state.completedIds.push(id);
+      } else {
+        state.completedIds = state.completedIds.filter(x => x !== id);
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.body.addEventListener("click", (e) => {
+      const focusBtn = e.target.closest("[data-focus-topic]");
+      if (focusBtn) {
+        state.currentTopicId = focusBtn.dataset.focusTopic;
+        saveState();
+        renderAll();
+        switchTab("today");
+        showToast("Updated current topic.");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-recap]");
+      if (delBtn) {
+        state.recaps = state.recaps.filter(r => r.id !== delBtn.dataset.deleteRecap);
+        saveState();
+        renderAll();
+        showToast("Recap deleted.");
+        return;
+      }
+
+      const feedBtn = e.target.closest("[data-add-feed-idx]");
+      if (feedBtn) {
+        const item = state.feedItems[Number(feedBtn.dataset.addFeedIdx)];
+        if (item) {
+          const current = getFlatTopics().find(t => t.id === state.currentTopicId) || getFlatTopics()[0];
+          state.customTopics.push({
+            id: `c-${Date.now()}`,
+            step: current.step,
+            level: "Industry-Grade",
+            title: item.title,
+            detail: `Article (${item.readingTime} min): ${item.url}`
+          });
+          saveState();
+          renderAll();
+          showToast(`Added to Step ${current.step} in Roadmap!`);
+        }
+      }
+    });
+
+    document.querySelectorAll(".conf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedConfidence = Number(btn.dataset.conf);
+        document.querySelectorAll(".conf-btn").forEach(b => {
+          const active = Number(b.dataset.conf) === state.selectedConfidence;
+          b.className = active
+            ? "conf-btn py-2 rounded-lg border border-indigo-600 bg-indigo-50 text-xs font-semibold text-indigo-700"
+            : "conf-btn py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100";
+        });
+      });
+    });
+
+    document.getElementById("recap-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const summaryEl = document.getElementById("recap-summary");
+      const summary = summaryEl.value.trim();
+      if (!summary) return;
+      state.recaps.push({
+        id: String(Date.now()),
+        date: getTodayISO(),
+        topicId: document.getElementById("recap-topic-select").value,
+        summary,
+        confidence: state.selectedConfidence,
+        createdAt: Date.now()
+      });
+      summaryEl.value = "";
+      saveState();
+      renderAll();
+      showToast("Daily recap saved!");
+    });
+
+    document.getElementById("roadmap-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderRoadmap();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          const active = b.dataset.filter === state.filter;
+          b.className = active
+            ? "filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white"
+            : "filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        renderRoadmap();
+      });
+    });
+
+    document.getElementById("btn-open-add-topic").addEventListener("click", () => {
+      document.getElementById("add-topic-form").classList.toggle("hidden");
+    });
+    document.getElementById("btn-close-add-topic").addEventListener("click", () => {
+      document.getElementById("add-topic-form").classList.add("hidden");
+    });
+    document.getElementById("add-topic-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("custom-topic-title").value.trim();
+      const detail = document.getElementById("custom-topic-detail").value.trim();
+      if (!title || !detail) return;
+      state.customTopics.push({
+        id: `c-${Date.now()}`,
+        step: Number(document.getElementById("custom-topic-step").value),
+        level: document.getElementById("custom-topic-level").value,
+        title,
+        detail
+      });
+      document.getElementById("custom-topic-title").value = "";
+      document.getElementById("custom-topic-detail").value = "";
+      document.getElementById("add-topic-form").classList.add("hidden");
+      saveState();
+      renderAll();
+      showToast("Custom topic added!");
+    });
+
+    // Test & Share
+    document.getElementById("btn-mode-step-test").addEventListener("click", () => {
+      document.getElementById("panel-step-test").classList.remove("hidden");
+      document.getElementById("panel-incident-exam").classList.add("hidden");
+      document.getElementById("btn-mode-step-test").className = "flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold transition";
+      document.getElementById("btn-mode-incident-exam").className = "flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition";
+    });
+    document.getElementById("btn-mode-incident-exam").addEventListener("click", () => {
+      document.getElementById("panel-step-test").classList.add("hidden");
+      document.getElementById("panel-incident-exam").classList.remove("hidden");
+      document.getElementById("btn-mode-incident-exam").className = "flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold transition";
+      document.getElementById("btn-mode-step-test").className = "flex-1 min-w-[160px] py-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition";
+    });
+
+    document.body.addEventListener("click", (e) => {
+      const incBtn = e.target.closest("[data-check-incident]");
+      if (!incBtn) return;
+      const incId = incBtn.dataset.checkIncident;
+      const inc = INCIDENTS.find(x => x.id === incId);
+      if (!inc) return;
+      const picked = document.querySelector(`input[name="inc-${incId}"]:checked`);
+      if (!picked) {
+        showToast("Select an answer first.");
+        return;
+      }
+      const isRight = Number(picked.value) === inc.ans;
+      state.incidentScores[incId] = isRight;
+      saveState();
+      const fb = document.getElementById(`inc-feedback-${incId}`);
+      const st = document.getElementById(`inc-status-${incId}`);
+      fb.classList.remove("hidden");
+      st.textContent = isRight ? "Correct! Production Postmortem:" : "Not quite — review the production postmortem:";
+      st.className = `font-bold ${isRight ? "text-emerald-700" : "text-rose-700"}`;
+      const solvedCount = Object.values(state.incidentScores).filter(Boolean).length;
+      document.getElementById("incident-exam-score").textContent = `${solvedCount} / ${INCIDENTS.length} Solved`;
+      showToast(isRight ? "Incident solved!" : "Check the postmortem breakdown.");
+    });
+
+    document.getElementById("test-step-select").addEventListener("change", () => renderTestAndShare());
+
+    document.getElementById("btn-submit-test").addEventListener("click", () => {
+      const stepNum = Number(document.getElementById("test-step-select").value) || 1;
+      const stepObj = getRoadmap().find(s => s.step === stepNum) || getRoadmap()[0];
+      let score = 0;
+      stepObj.quiz.forEach((item, qIdx) => {
+        const picked = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        const isCorrect = picked && Number(picked.value) === item.ans;
+        if (isCorrect) score++;
+        expEl.classList.remove("hidden");
+        expEl.className = `text-xs font-medium pt-1 ${isCorrect ? "text-emerald-700" : "text-rose-600"}`;
+        expEl.textContent = `${isCorrect ? "Correct!" : "Review:"} ${item.exp}`;
+      });
+      const total = stepObj.quiz.length;
+      const passed = score >= Math.ceil(total * 0.66);
+      state.testScores[stepNum] = { score, total, passed };
+      saveState();
+      document.getElementById("test-score-badge").textContent = `Score: ${score}/${total} (${passed ? "Passed!" : "Keep practicing"})`;
+      generateShareOutputs(stepNum, state.testScores[stepNum]);
+      showToast(`Test graded: ${score}/${total}. README & LinkedIn post updated!`);
+    });
+
+    document.getElementById("btn-copy-linkedin").addEventListener("click", () => {
+      copyText(document.getElementById("linkedin-output").value, "LinkedIn post");
+    });
+    document.getElementById("btn-copy-readme").addEventListener("click", () => {
+      copyText(document.getElementById("readme-output").value, "README.md");
+    });
+    document.getElementById("btn-download-readme").addEventListener("click", () => {
+      const blob = new Blob([document.getElementById("readme-output").value], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "README.md";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Downloaded README.md!");
+    });
+
+    // AI & Feed
+    document.getElementById("btn-toggle-key").addEventListener("click", () => {
+      document.getElementById("ai-key-panel").classList.toggle("hidden");
+      document.getElementById("ai-api-key-input").value = state.geminiApiKey || "";
+    });
+    document.getElementById("btn-save-api-key").addEventListener("click", () => {
+      state.geminiApiKey = document.getElementById("ai-api-key-input").value.trim();
+      saveState();
+      renderAI();
+      document.getElementById("ai-key-panel").classList.add("hidden");
+      showToast(state.geminiApiKey ? "Gemini API key saved." : "Using offline coach.");
+    });
+    document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+      state.geminiApiKey = "";
+      document.getElementById("ai-api-key-input").value = "";
+      saveState();
+      renderAI();
+      showToast("API key cleared.");
+    });
+    document.querySelectorAll(".ai-quick-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleAICoach(btn.dataset.aiPrompt, null));
+    });
+    document.getElementById("ai-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("ai-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleAICoach("custom", text);
+    });
+    document.querySelectorAll(".feed-tag-btn").forEach(btn => {
+      btn.addEventListener("click", () => fetchLiveFeed(btn.dataset.feedTag));
+    });
+    document.getElementById("btn-refresh-feed").addEventListener("click", () => fetchLiveFeed(state.feedTag));
+
+    // Alarm & Backup Modal
+    document.getElementById("btn-alarm-toggle").addEventListener("click", () => {
+      state.alarmEnabled = !state.alarmEnabled;
+      saveState();
+      renderAlarmButton();
+      if (state.alarmEnabled) {
+        playChime();
+        showToast("1:35 PM browser chime enabled (keep tab open).");
+      } else {
+        showToast("1:35 PM browser chime turned off.");
+      }
+    });
+
+    const modal = document.getElementById("modal-backup");
+    document.getElementById("btn-backup").addEventListener("click", () => {
+      document.getElementById("reset-confirm-box").classList.add("hidden");
+      document.getElementById("sync-gh-token").value = state.ghToken || "";
+      document.getElementById("sync-gist-id").value = state.gistId || "";
+      modal.classList.remove("hidden");
+    });
+    document.getElementById("btn-save-sync").addEventListener("click", async () => {
+      state.ghToken = document.getElementById("sync-gh-token").value.trim();
+      state.gistId = document.getElementById("sync-gist-id").value.trim();
+      saveState(true);
+      if (state.ghToken) {
+        await pushCloudSync();
+        showToast(state.gistId ? `Synced to Gist ${state.gistId.slice(0, 6)}...` : "Cloud sync configured!");
+      } else {
+        updateSyncLabel("Cloud Sync");
+        showToast("Cloud sync disabled.");
+      }
+    });
+    document.getElementById("btn-pull-sync").addEventListener("click", () => {
+      state.ghToken = document.getElementById("sync-gh-token").value.trim();
+      state.gistId = document.getElementById("sync-gist-id").value.trim();
+      pullCloudSync(false);
+    });
+    document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = JSON.stringify({
+        completedIds: state.completedIds,
+        currentTopicId: state.currentTopicId,
+        recaps: state.recaps,
+        customTopics: state.customTopics,
+        testScores: state.testScores
+      }, null, 2);
+      copyText(payload, "Backup JSON");
+    });
+
+    document.getElementById("btn-import-json").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("import-json-input").value.trim());
+        if (Array.isArray(parsed.completedIds)) state.completedIds = parsed.completedIds;
+        if (Array.isArray(parsed.recaps)) state.recaps = parsed.recaps;
+        if (Array.isArray(parsed.customTopics)) state.customTopics = parsed.customTopics;
+        if (parsed.testScores && typeof parsed.testScores === "object") state.testScores = parsed.testScores;
+        if (typeof parsed.currentTopicId === "string") state.currentTopicId = parsed.currentTopicId;
+        saveState();
+        renderAll();
+        modal.classList.add("hidden");
+        showToast("Progress restored!");
+      } catch (err) {
+        showToast("Invalid JSON format.");
+      }
+    });
+
+    document.getElementById("btn-reset-confirm-open").addEventListener("click", () => {
+      document.getElementById("reset-confirm-box").classList.remove("hidden");
+    });
+    document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+      document.getElementById("reset-confirm-box").classList.add("hidden");
+    });
+    document.getElementById("btn-reset-execute").addEventListener("click", () => {
+      state.completedIds = [];
+      state.currentTopicId = "1-1";
+      state.recaps = [];
+      state.customTopics = [];
+      state.testScores = {};
+      saveState();
+      renderAll();
+      modal.classList.add("hidden");
+      showToast("Progress reset.");
+    });
+
+    setInterval(() => {
+      if (!state.alarmEnabled) return;
+      const now = new Date();
+      const today = getTodayISO();
+      if (now.getHours() === 13 && now.getMinutes() === 35 && state.lastAlarmDate !== today) {
+        state.lastAlarmDate = today;
+        saveState();
+        playChime();
+        const current = getFlatTopics().find(t => t.id === state.currentTopicId) || getFlatTopics()[0];
+        showToast(`1:35 PM Study Reminder: ${current.title}`);
+      }
+    }, 15000);
+
+    loadState();
+    renderAll();
+    if (state.ghToken && state.gistId) {
+      pullCloudSync(true);
+    }
+  </script>
+</body>
+</html>
